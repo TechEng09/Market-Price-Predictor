@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Account | Market Price Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='Images/logo.png') }}">
+</head>
+<body class="form-page">
+
+    <h1 class="page-title">Market Price Predictor</h1>
+    <h2 class="page-subtitle">Create an Account</h2>
+
+    <!-- FLASH MESSAGES -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <ul class="flashes">
+          {% for category, message in messages %}
+            <li class="{{ category }}">{{ message }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    <!-- FORM -->
+    <form action="{{ url_for('signup') }}" method="POST" enctype="multipart/form-data" class="full-form card">
+        <!-- USER IDENTITY -->
+        <fieldset class="fieldset">
+            <legend>User Identity</legend>
+            <div class="grid-2">
+                <div>
+                    <label>First Name</label>
+                    <input type="text" name="first_name" required>
+                </div>
+                <div>
+                    <label>Last Name</label>
+                    <input type="text" name="last_name" required>
+                </div>
+            </div>
+
+            <label>Email</label>
+            <input type="email" name="email" required>
+
+            <label>Gender</label>
+            <div class="gender-row">
+                <label><input type="radio" name="gender" value="Male" required> Male</label>
+                <label><input type="radio" name="gender" value="Female"> Female</label>
+            </div><br/>
+
+            <label>Phone Number</label>
+            <input type="tel" name="phone" pattern="[0-9]{11}" required>
+        </fieldset>
+
+        <!-- SECURITY -->
+        <fieldset class="fieldset">
+            <legend>Security Information</legend>
+            <label>Password</label>
+            <div class="password-wrapper">
+                <input type="password" id="pass" name="password" required>
+                <span class="toggle-pass" onclick="togglePassword('pass')">Show</span>
+            </div>
+
+            <label>Confirm Password</label>
+            <div class="password-wrapper">
+                <input type="password" id="cpass" name="confirm_password" required>
+                <span class="toggle-pass" onclick="togglePassword('cpass')">Show</span>
+            </div>
+        </fieldset>
+
+        <!-- LOCATION -->
+        <fieldset class="fieldset">
+            <legend>Location</legend>
+            <label>State of Residence</label>
+            <select name="state" required>
+                <option value="">-- Select Your State --</option>
+                <option value="Kebbi">Kebbi</option>
+                <option value="Kogi">Kogi</option>
+                <option value="Kwara">Kwara</option>
+                <option value="Lagos">Lagos</option>
+                <option value="Nasarawa">Nasarawa</option>
+                <option value="Niger">Niger</option>
+                <option value="Ogun">Ogun</option>
+                <option value="Ondo">Ondo</option>
+                <option value="Osun">Osun</option>
+                <option value="Oyo">Oyo</option>
+                <option value="Plateau">Plateau</option>
+                <option value="Rivers">Rivers</option>
+                <option value="Sokoto">Sokoto</option>
+                <option value="Taraba">Taraba</option>
+                <option value="Yobe">Yobe</option>
+                <option value="Zamfara">Zamfara</option>
+                <option value="FCT">FCT (Abuja)</option>
+            </select>
+
+            <label>Home Address</label>
+            <input type="text" name="address" required>
+        </fieldset>
+
+        <!-- PROFILE PICTURE -->
+        <fieldset class="fieldset">
+            <legend>Profile Picture</legend>
+            <label>Add Photo</label>
+            <input type="file" name="pic" required>
+        </fieldset>
+
+        <button type="submit" class="btn primary">Create Account</button>
+    </form>
+
+    <p class="alt-link">
+        <a href="{{ url_for('login') }}">Already have an account? Login</a>
+    </p>
+
+    <script>
+        function togglePassword(id) {
+            const input = document.getElementById(id);
+            const toggle = input.nextElementSibling;
+            if (input.type === "password") {
+                input.type = "text";
+                toggle.textContent = "Hide";
+            } else {
+                input.type = "password";
+                toggle.textContent = "Show";
+            }
+        }
+    </script>
+</body>
+</html>

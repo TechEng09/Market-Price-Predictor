@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Market Price Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='Images/logo.png') }}">
+</head>
+<body class="login-body">
+
+    <div class="login-container">
+        <h1 class="title">Market Price Predictor</h1>
+        <p class="subtitle">Login to access predictions</p><br/>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <ul class="flashes">
+              {% for category, message in messages %}
+                <li class="{{ category }}">{{ message }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        {% endwith %}
+
+        <form action="{{ url_for('login') }}" method="POST" class="login-form">
+            <label>Email</label>
+            <input type="email" name="email" required>
+
+            <label>Password</label>
+            <div class="password-wrapper">
+                <input type="password" id="password" name="password" required>
+                <span class="toggle-pass" onclick="togglePassword()">Show</span>
+            </div>
+
+            <button type="submit" class="btn-login">Login</button>
+        </form>
+
+        <p class="signup-link">
+            Don’t have an account? <a href="{{ url_for('signup') }}">Create one</a>
+        </p>
+
+        <p class="signup-link">
+            Back to home <a href="{{ url_for('home') }}">Home page</a>
+        </p>
+
+    </div>
+
+    <script>
+        function togglePassword() {
+            let input = document.getElementById("password");
+            let toggle = document.querySelector(".toggle-pass");
+            if (input.type === "password") {
+                input.type = "text";
+                toggle.textContent = "Hide";
+            } else {
+                input.type = "password";
+                toggle.textContent = "Show";
+            }
+        }
+    </script>
+
+</body>
+</html>
